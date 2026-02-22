@@ -1,0 +1,14 @@
+{
+  "name": "new-project-9",
+  "version": "1.0.0",
+  "description": "Snake game with single and two-player modes",
+  "scripts": {
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && npm run test:e2e"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="game-card">
+        <header class="card-header">
+          <p class="brand">SNAKE</p>
+        </header>
+
+        <section id="mode-select" class="mode-select" aria-label="Select game mode">
+          <h2>Choose Mode</h2>
+          <div class="mode-grid">
+            <article class="mode-card">
+              <h3>Single Player</h3>
+              <p>Controls: Arrow keys / WASD</p>
+              <p>Boost: B key, x2 speed for 2s</p>
+              <button id="mode-single-btn" class="btn btn--primary" type="button">Start Single</button>
+            </article>
+            <article class="mode-card">
+              <h3>2 Players</h3>
+              <p>Player 1: Arrow keys</p>
+              <p>Player 2: WASD</p>
+              <p>Win condition: Race to 10 points</p>
+              <button id="mode-two-btn" class="btn btn--secondary" type="button">Configure 2 Players</button>
+              <div id="mode-two-setup" class="mode-select__2p" hidden>
+                <label class="mode-select__field" for="p1-name-input">
+                  Player 1 nickname
+                  <input id="p1-name-input" type="text" maxlength="20" placeholder="Player 1" />
+                </label>
+                <label class="mode-select__field" for="p2-name-input">
+                  Player 2 nickname
+                  <input id="p2-name-input" type="text" maxlength="20" placeholder="Player 2" />
+                </label>
+                <p class="mode-select__hint">Shortcuts: Player 1 uses Arrow keys, Player 2 uses WASD.</p>
+                <div class="mode-select__buttons">
+                  <button id="mode-two-start-btn" class="btn btn--primary" type="button">Start 2 Players</button>
+                  <button id="mode-two-cancel-btn" class="btn btn--ghost" type="button">Cancel</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="game-layout" class="game-layout">
+          <section id="board-wrap" class="board-wrap">
+            <div class="board-frame">
+              <div id="board" class="board" aria-label="Snake game board"></div>
+            </div>
+          </section>
+
+          <aside class="hud-panel">
+            <div class="pills">
+              <p id="mode-pill" class="pill">Mode: Not selected</p>
+              <p id="status-pill" class="pill">Status: Waiting</p>
+              <p id="boost-pill" class="pill">Boost: Ready (B)</p>
+            </div>
+
+            <section class="score-panel">
+              <p id="score-subtitle" class="score-subtitle">Race to 10</p>
+              <div id="score-card-p1" class="score-card score-card--p1">
+                <p id="score-p1-name" class="score-label">Player 1</p>
+                <p id="score-p1-value" class="score-value">0</p>
+              </div>
+              <div id="score-card-p2" class="score-card score-card--p2">
+                <p id="score-p2-name" class="score-label">Player 2</p>
+                <p id="score-p2-value" class="score-value">0</p>
+              </div>
+            </section>
+
+            <div id="player-legend" class="player-legend" hidden>
+              <p class="player-legend__item"><span class="swatch swatch--p1"></span><span id="legend-p1-name">Player 1</span></p>
+              <p class="player-legend__item"><span class="swatch swatch--p2"></span><span id="legend-p2-name">Player 2</span></p>
+            </div>
+
+            <section id="actions" class="actions">
+              <button id="pause-btn" class="btn btn--secondary" type="button">|| Pause</button>
+              <button id="boost-btn" class="btn btn--secondary" type="button">>> Boost</button>
+              <button id="restart-btn" class="btn btn--primary" type="button">o Restart</button>
+              <button id="restart-2p-btn" class="btn btn--primary" type="button" hidden>o Restart 2P</button>
+              <button id="back-mode-btn" class="btn btn--ghost" type="button" hidden>[] Mode select</button>
+            </section>
+
+            <details id="controls-help" class="controls-help">
+              <summary>Controls</summary>
+              <p id="controls-legend">Controls: Arrows/WASD, Space pause, R restart, B boost</p>
+            </details>
+          </aside>
+        </section>
+
+        <section id="controls" class="touch-controls" aria-label="On-screen controls">
+          <button class="control control--up" data-dir="UP" type="button">^</button>
+          <button class="control control--left" data-dir="LEFT" type="button"><</button>
+          <button class="control control--down" data-dir="DOWN" type="button">v</button>
+          <button class="control control--right" data-dir="RIGHT" type="button">></button>
+        </section>
+
+        <div id="result-overlay" class="overlay" hidden>
+          <div class="overlay__content">
+            <p id="result-message">Game Over</p>
+            <div class="overlay__actions">
+              <button id="play-again-btn" class="btn btn--primary" type="button">Restart</button>
+              <button id="overlay-back-mode-btn" class="btn btn--ghost" type="button">Mode select</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./src/main.mjs"></script>
+  </body>
+</html>
